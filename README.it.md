@@ -82,6 +82,14 @@ Vedi `config.example.json`. Il percorso del workspace locale è obbligatorio. I 
 - Il supporto ai comandi di test è volutamente ristretto; aggiungi comandi solo dopo averne valutato le implicazioni di sicurezza.
 - Questo progetto non è ancora stato eseguito sul Mac Pro del proprietario. Verifica compatibilità Monterey, Python e Ollama su quella macchina prima di farci affidamento.
 
+## Monterey su Mac Pro 2013 (Trashcan): TIPS e WORKAROUND
+
+Pensato per questo Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6-core, 64 GB di RAM, doppia AMD FirePro D500 — con macOS Monterey (12.x)**, l'ultimo macOS ufficiale per questa macchina. Catalina resta supportata: sotto trovi note aggiuntive per Monterey.
+
+- **Ollama in locale**: `ollama pull qwen2.5-coder:7b` — con 64 GB gira in CPU senza problemi; l'endpoint resta `http://127.0.0.1:11434`. La prima risposta è lenta, è normale.
+- **Python/venv**: `python3 -m venv .venv && source .venv/bin/activate` con Python python.org Intel (non quello di sistema).
+- **Chiavi e permessi**: solo in `config` locale o env, mai nel repo; i file da GitHub perdono l'exec bit → `chmod +x *.sh` se serve.
+
 ## Licenza
 
 MIT. Vedi `LICENSE`.
