@@ -1,8 +1,20 @@
+🇬🇧 **English** · [🇮🇹 Italiano](README.it.md) · [🇪🇸 Español](README.es.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md)
+
 # MuseCoder
 
 Personal, local-first coding agent for macOS Monterey and later. It works on a repository already checked out on your Mac, asks a local Ollama model to plan and propose edits, shows a diff before applying changes, runs only explicitly approved commands, and can create a Git commit and push after confirmation.
 
 > **Early MVP:** this repository is public while it is being built, at the owner's request. Do not put credentials, private source code, personal data, or model logs in this repository. The app is designed to work on local repositories; it does not upload project files to GitHub unless you explicitly request a push.
+
+## Demo
+
+![demo](docs/demo-en.gif)
+
+![screenshot](docs/screenshot-en.png)
+
+*Real run: `musecoder.py --help` and the 6 safety tests, executed for real
+in a test sandbox. The full flow (plan → patch → test → commit → push)
+needs Ollama and your repository on a Mac.*
 
 ## What it does
 
@@ -73,3 +85,5 @@ See `config.example.json`. The local workspace path is mandatory. Defaults are c
 ## License
 
 MIT. See `LICENSE`.
+
+<p align="center">BoduareLabs ©</p>
