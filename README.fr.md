@@ -2,12 +2,6 @@
 
 # MuseCoder
 
-Agent de coding personnel, local-first, pour macOS Monterey et versions suivantes. Il travaille sur un dépôt déjà présent sur ton Mac, demande à un modèle Ollama local de planifier et proposer des modifications, montre un diff avant d'appliquer, n'exécute que des commandes explicitement approuvées, et peut créer des commits Git et pousser après confirmation.
-
-> **MVP initial :** ce dépôt est public pendant sa construction, à la demande du propriétaire. N'y mets ni identifiants, ni code privé, ni données personnelles, ni logs de modèles. L'app est pensée pour des dépôts locaux ; elle ne téléverse aucun fichier projet vers GitHub sauf push explicite.
-
-## Démo
-
 ![demo](docs/demo-fr.gif)
 
 ![screenshot](docs/screenshot-fr.png)
@@ -15,6 +9,10 @@ Agent de coding personnel, local-first, pour macOS Monterey et versions suivante
 *Exécution réelle : `musecoder.py --help` et les 6 tests de sécurité,
 vraiment exécutés dans un sandbox de test. Le flux complet (plan → patch →
 test → commit → push) exige Ollama et ton dépôt sur un Mac.*
+
+Agent de coding personnel, local-first, pour macOS Monterey et versions suivantes. Il travaille sur un dépôt déjà présent sur ton Mac, demande à un modèle Ollama local de planifier et proposer des modifications, montre un diff avant d'appliquer, n'exécute que des commandes explicitement approuvées, et peut créer des commits Git et pousser après confirmation.
+
+> **MVP initial :** ce dépôt est public pendant sa construction, à la demande du propriétaire. N'y mets ni identifiants, ni code privé, ni données personnelles, ni logs de modèles. L'app est pensée pour des dépôts locaux ; elle ne téléverse aucun fichier projet vers GitHub sauf push explicite.
 
 ## Ce qu'il fait
 
@@ -81,14 +79,6 @@ Voir `config.example.json`. Le chemin du workspace local est obligatoire. Les d�
 - Un modèle local peut faire des modifications erronées. Relis diffs et tests avant de commiter.
 - Le support des commandes de test est volontairement étroit ; ajoute des commandes seulement après en avoir évalué les implications de sécurité.
 - Ce projet n'a pas encore tourné sur le Mac Pro du propriétaire. Vérifie la compatibilité Monterey, Python et Ollama sur cette machine avant de t'y fier.
-
-## Monterey sur Mac Pro 2013 (Trashcan) : TIPS et SOLUTIONS
-
-Pensé pour ce Mac : **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6 cœurs, 64 Go de RAM, double AMD FirePro D500 — sous macOS Monterey (12.x)**, le dernier macOS officiel pour cette machine. Catalina reste pris en charge : ci-dessous des notes pour Monterey.
-
-- **Ollama local** : `ollama pull qwen2.5-coder:7b` — avec 64 Go ça tourne en CPU sans souci ; l'endpoint reste `http://127.0.0.1:11434`. La première réponse est lente, c'est normal.
-- **Python/venv** : `python3 -m venv .venv && source .venv/bin/activate` avec Python Intel de python.org (pas celui du système).
-- **Clés et droits** : uniquement dans `config` local ou env, jamais dans le dépôt ; GitHub retire le bit exécutable → `chmod +x *.sh` si besoin.
 
 ## Licence
 
